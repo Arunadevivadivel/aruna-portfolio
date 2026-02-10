@@ -1,10 +1,8 @@
 import { useState } from "react";
 
 const socialLinks = [
-  { name: "Instagram", href: "#" },
-  { name: "LinkedIn", href: "#" },
-  { name: "Behance", href: "#" },
-  { name: "Dribbble", href: "#" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/arunadevi-vadivel" },
+  { name: "Behance", href: "https://www.behance.net/arunadevadivel" },
 ];
 
 const Contact = () => {
@@ -14,12 +12,35 @@ const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+
+    try {
+      const response = await fetch("https://formspree.io/f/maqdnryy", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      setStatus("error");
+    }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
@@ -31,77 +52,84 @@ const Contact = () => {
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="mb-12">
-          <span className="section-label mb-3 block">Testimonials</span>
+          <span className="section-label mb-3 block">Contact</span>
           <h2 className="section-title">
-            Let's Get in<br />Touch
+            Let's Get in <br /> Touch
           </h2>
         </div>
 
-        {/* Content Grid */}
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Left - Info */}
+          {/* Left */}
           <div>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-md">
-              Have a question, proposal, or collaboration idea? I'd love to hear from you!
+              Have a question, proposal, or collaboration idea?  
+              Just drop a message — it’ll come straight to my inbox.
             </p>
-            
-            {/* Social Links */}
-            <div>
-              <p className="text-sm font-medium text-muted-foreground mb-4">Follow</p>
-              <div className="flex gap-4">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-sm font-medium hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300"
-                    aria-label={social.name}
-                  >
-                    {social.name.charAt(0)}
-                  </a>
-                ))}
-              </div>
+
+            <p className="text-sm text-muted-foreground mb-4">Follow</p>
+            <div className="flex gap-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-all"
+                >
+                  {social.name.charAt(0)}
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Right - Form */}
           <div>
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="input-soft"
-                  required
-                />
-              </div>
-              <div>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="input-soft"
-                  required
-                />
-              </div>
-              <div>
-                <textarea
-                  name="message"
-                  placeholder="Message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="input-soft resize-none"
-                  required
-                />
-              </div>
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                value={formData.name}
+                onChange={handleChange}
+                className="input-soft"
+                required
+              />
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                value={formData.email}
+                onChange={handleChange}
+                className="input-soft"
+                required
+              />
+
+              <textarea
+                name="message"
+                placeholder="Message"
+                rows={5}
+                value={formData.message}
+                onChange={handleChange}
+                className="input-soft resize-none"
+                required
+              />
+
               <button type="submit" className="btn-primary w-full md:w-auto">
                 Send Message
               </button>
+
+              {status === "success" && (
+                <p className="text-green-500 text-sm mt-2">
+                  ✅ Message sent successfully! I’ll get back to you soon.
+                </p>
+              )}
+
+              {status === "error" && (
+                <p className="text-red-500 text-sm mt-2">
+                  ❌ Something went wrong. Please try again.
+                </p>
+              )}
             </form>
           </div>
         </div>

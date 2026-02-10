@@ -5,9 +5,9 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { name: "In", href: "#" },
-  { name: "Be", href: "#" },
-  { name: "Dr", href: "#" },
+  { name: "In", href: "https://www.linkedin.com/in/arunadevi-vadivel" },
+  { name: "Be", href: "https://www.behance.net/arunadevadivel" },
+ 
 ];
 
 const Footer = () => {

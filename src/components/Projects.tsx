@@ -63,9 +63,7 @@ const Projects = () => {
               Projects and<br />practice
             </h2>
           </div>
-          <button className="btn-primary self-start md:self-auto">
-            See All
-          </button>
+         
         </div>
 
         {/* Projects Grid */}

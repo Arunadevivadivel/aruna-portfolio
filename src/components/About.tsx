@@ -30,7 +30,7 @@ const About = () => {
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="mb-12">
-          <span className="section-label mb-3 block">About Me</span>
+          
           <h2 className="section-title max-w-md">About Me</h2>
         </div>
 
@@ -93,10 +93,16 @@ const About = () => {
               ))}
             </ul>
 
-            <a href="#" className="btn-primary inline-flex items-center gap-2">
-              <Download size={16} />
-              Download Resume
-            </a>
+           <a
+  href="/Resume_Arunadevi V.pdf"
+  download
+  target="_blank"
+  rel="noopener noreferrer"
+  className="btn-primary inline-flex items-center gap-2"
+>
+  <Download size={16} />
+  Download Resume
+</a>
           </div>
         </div>
       </div>

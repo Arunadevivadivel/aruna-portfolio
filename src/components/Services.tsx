@@ -40,9 +40,16 @@ const Services = () => {
               Unmatched Services for Your Needs
             </h2>
           </div>
-          <button className="btn-outline self-start md:self-auto">
-            Start a Project
-          </button>
+         <button
+  onClick={() => {
+    document.getElementById("contact")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }}
+  className="btn-outline self-start md:self-auto"
+>
+  Start a Project
+</button>
         </div>
 
         {/* Content Grid */}
